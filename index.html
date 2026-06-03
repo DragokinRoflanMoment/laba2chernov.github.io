@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АРМ ТЭО // NIGHT CITY BUILD</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="scan-line"></div>
+
+    <div id="eulaModal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+        <div class="neon-line top"></div>
+        <h2 class="neon-text">// EULA_AGREEMENT</h2>
+        <div class="eula-text custom-scroll">
+            <p><strong>// ПРОГРАММНЫЙ ПРОДУКТ:</strong> АС «ТЭО-Расчет» v2.0.7 — Автоматизированная система технико-экономического обоснования проектов.</p>
+            
+            <p class="warning-text">⚠ ВНИМАНИЕ: Использование данного программного обеспечения означает полное и безоговорочное принятие всех условий настоящего соглашения. Настоятельно рекомендуется ознакомиться с документом перед активацией системы.</p>
+
+            <h4>▸ 1. ПРЕДМЕТ ЛИЦЕНЗИОННОГО СОГЛАШЕНИЯ</h4>
+            <p>Разработчик предоставляет Конечному пользователю неисключительное, непередаваемое право использования программного комплекса «ТЭО-Расчет» исключительно в целях автоматизации расчетных процедур, проведения параметрического анализа и оценки экономической эффективности проектов в соответствии с методическими указаниями.</p>
+            <p>Лицензия распространяется на использование Программы на одном рабочем месте. Любое тиражирование, установка на несколько устройств или использование в сетевом режиме требует заключения отдельного соглашения.</p>
+
+            <h4>▸ 2. ПРАВА И ОГРАНИЧЕНИЯ ПОЛЬЗОВАТЕЛЯ</h4>
+            <p>Пользователь имеет право:</p>
+            <p>• Осуществлять запуск Программы и использовать все пять расчетных модулей (КТС, план-график, затраты на разработку, эксплуатационные затраты, показатели эффективности);</p>
+            <p>• Сохранять и экспортировать результаты расчетов для личного использования;</p>
+            <p>• Передавать выходные данные третьим лицам в рамках документооборота.</p>
+            
+            <p class="restricted-text">Пользователю ЗАПРЕЩАЕТСЯ:</p>
+            <p>• Осуществлять декомпиляцию, дизассемблирование или обратную разработку исходного кода;</p>
+            <p>• Модифицировать алгоритмы расчетного ядра и интерфейсные компоненты;</p>
+            <p>• Удалять, изменять или скрывать информацию об авторских правах и знаки копирайта;</p>
+            <p>• Распространять, сдавать в аренду или передавать Программу третьим лицам без письменного разрешения Разработчика.</p>
+
+            <h4>▸ 3. ОГРАНИЧЕНИЕ ОТВЕТСТВЕННОСТИ</h4>
+            <p>Программный продукт предоставляется по принципу «AS IS» (как есть). Разработчик не предоставляет гарантий того, что функциональные возможности Программы будут полностью соответствовать специфическим требованиям Пользователя, выходящим за рамки методических указаний.</p>
+            <p>Разработчик не несет ответственности за:</p>
+            <p>• Прямые или косвенные убытки, возникшие в результате использования или невозможности использования Программы;</p>
+            <p>• Упущенную выгоду, потерю данных или иные финансовые потери;</p>
+            <p>• Некорректную интерпретацию выходных данных Пользователем;</p>
+            <p>• Ошибки, возникшие вследствие ввода некорректных исходных параметров.</p>
+            <p>Все расчеты производятся строго в соответствии с методическими указаниями ТУСУР и носят рекомендательный характер.</p>
+
+            <h4>▸ 4. ИНТЕЛЛЕКТУАЛЬНАЯ СОБСТВЕННОСТЬ</h4>
+            <p>Все исключительные права на Программный продукт, включая, но не ограничиваясь: программный код, алгоритмы расчетных моделей, дизайн интерфейса, графические элементы, структуру базы данных и сопроводительную документацию — принадлежат авторам-разработчикам и защищены законодательством Российской Федерации об авторском праве.</p>
+            <p>Никакие положения настоящего Соглашения не могут рассматриваться как передача исключительных прав на Программу Пользователю.</p>
+
+            <h4>▸ 5. ПРОЧИЕ УСЛОВИЯ</h4>
+            <p>Настоящее Соглашение действует в течение всего срока использования Программы. В случае нарушения любого из условий Соглашения, лицензия автоматически аннулируется без уведомления Пользователя. Разработчик оставляет за собой право вносить изменения в настоящее Соглашение с уведомлением Пользователя через обновление Программы.</p>
+        </div>
+        <div class="eula-actions">
+            <label class="checkbox-container">
+                <input type="checkbox" id="acceptCheckbox">
+                <span class="checkmark"></span>
+                <span>Я принимаю условия лицензионного соглашения.</span>
+            </label>
+            <div class="modal-buttons">
+                <button class="btn btn-reject" onclick="rejectEula()">> Отклонить</button>
+                <button class="btn btn-accept" id="proceedBtn" onclick="acceptEula()" disabled>> Войти в систему</button>
+            </div>
+        </div>
+        <div class="neon-line bottom"></div>
+    </div>
+</div>
+<!-- Боковая панель навигации -->
+<nav id="sideNav" class="side-nav glass-panel">
+    <div class="nav-header">
+        <span class="nav-logo neon-text">/// NAV</span>
+        <button class="nav-toggle" onclick="toggleNav()">◄</button>
+    </div>
+    <ul class="nav-list">
+        <li><a href="#block1" onclick="scrollToBlock('block1')"><span class="nav-num">01</span> Расчет КТС</a></li>
+        <li><a href="#block2" onclick="scrollToBlock('block2')"><span class="nav-num">02</span> План-график</a></li>
+        <li><a href="#block3" onclick="scrollToBlock('block3')"><span class="nav-num">03</span> Затраты на разработку</a></li>
+        <li><a href="#block4" onclick="scrollToBlock('block4')"><span class="nav-num">04</span> Эксплуатационные затраты</a></li>
+        <li><a href="#block5" onclick="scrollToBlock('block5')"><span class="nav-num">05</span> Итоговые показатели</a></li>
+        <li><a href="#block_formulas" onclick="scrollToBlock('block_formulas')"><span class="nav-num">06</span> Модели и формулы</a></li>
+        <li><a href="#block6" onclick="scrollToBlock('block6')"><span class="nav-num">07</span> Об авторе</a></li>
+    </ul>
+    <div class="nav-footer">
+    <span class="nav-status">● ONLINE</span>
+    <button class="license-return-btn" onclick="returnToLicense()">
+        <span>📋</span> Лицензия
+    </button>
+</div>
+</nav>
+
+<!-- Кнопка открытия навигации (когда панель скрыта) -->
+<button id="navOpenBtn" class="nav-open-btn" onclick="toggleNav()" style="display:none;">►</button>
+    <div id="appContent" class="app-hidden">
+        <header class="glass-panel">
+            <div class="header-content">
+                <h1 class="neon-text glitch" data-text="АВТОМАТИЗАЦИЯ РАСЧЕТА ТЭО ПРОЕКТА">АВТОМАТИЗАЦИЯ РАСЧЕТА ТЭО ПРОЕКТА</h1>
+                <p class="subtitle">Программный комплекс оценки экономической эффективности разработки АИС</p>
+            </div>
+            <div class="neon-line bottom"></div>
+        </header>
+
+        <div id="block1" class="tab-content active glass-panel">
+            <h2 class="neon-text">/// БЛОК 1: РАСЧЕТ КОЭФФИЦИЕНТА ТЕХНИЧЕСКОГО СОВЕРШЕНСТВА</h2>
+            <button class="btn btn-add" onclick="addKtsRow()">[+] Добавить показатель</button>
+            <div class="table-wrapper custom-scroll">
+                <table id="ktsTable">
+                    <thead>
+                        <tr>
+                            <th>Показатель качества</th>
+                            <th>Весомость (B<sub>j</sub>)</th>
+                            <th>Проект (X<sub>j1</sub>)</th>
+                            <th>Аналог (X<sub>j2</sub>)</th>
+                            <th>Удалить</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><input type="text" value="Удобство работы (интерфейс)" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.14" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="2" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Новизна и соответствие требованиям" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.10" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="3" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Соответствие профилю заказчика" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.20" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="2" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Ресурсная эффективность" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.05" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="4" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Надежность и защита данных" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.13" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="3" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="3" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Скорость доступа к информации" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.10" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="4" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Гибкость настройки системы" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.06" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="3" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="3" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Обучаемость персонала" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.13" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="5" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="1" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                        <tr><td><input type="text" value="Соотношение стоимость/возможности" class="table-input"></td><td><input type="number" step="0.01" class="weight" value="0.09" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="p-score" value="4" onchange="calculateAll()"></td><td><input type="number" min="1" max="5" class="a-score" value="2" onchange="calculateAll()"></td><td><button class="btn btn-delete" onclick="deleteRow(this)">X</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="result-box">
+                <p>Индекс ЭТУ проекта (J<sub>эту1</sub>): <span id="j_etu1" class="bold-val">0.00</span> (Методичка: 3.94)</p>
+                <p>Индекс ЭТУ аналога (J<sub>эту2</sub>): <span id="j_etu2" class="bold-val">0.00</span> (Методичка: 2.46)</p>
+                <p>Коэффициент технического совершенства (A<sub>k</sub>): <span id="ak_val" class="bold-val">0.00</span> (Методичка: 1.60)</p>
+            </div>
+        </div>
+
+        <div id="block2" class="tab-content glass-panel">
+    <h2 class="neon-text">/// БЛОК 2: КАЛЕНДАРНЫЙ ПЛАН-ГРАФИК РАБОТ</h2>
+    <div class="grid-2">
+        <div class="form-group">
+            <label>Дата начала комплекса работ:</label>
+            <input type="date" id="startDate" value="2013-01-21" onchange="calculateAll()">
+        </div>
+    </div>
+    <div class="table-wrapper custom-scroll">
+        <table id="scheduleTable">
+            <thead>
+                <tr>
+                    <th>Содержание работы</th>
+                    <th>Исполнитель</th>
+                    <th>Длительность (дней)</th>
+                    <th>Начало работы</th>
+                    <th>Конец работы</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody">
+                <!-- Заполняется автоматически -->
+            </tbody>
+        </table>
+    </div>
+    <div class="result-box">
+        <p>Суммарная трудоемкость Руководителя: <span id="total_dur_lead" class="bold-val">0</span> дней</p>
+        <p>Суммарная трудоемкость Программиста: <span id="total_dur_prog" class="bold-val">0</span> дней</p>
+    </div>
+</div>
+
+        <div id="block3" class="tab-content glass-panel">
+    <h2 class="neon-text">/// БЛОК 3: СМЕТА ЗАТРАТ НА РАЗРАБОТКУ И ВНЕДРЕНИЕ</h2>
+    
+    <div class="grid-2 input-card glass-card">
+        <div class="form-group"><label>Месячный оклад Руководителя (руб.):</label><input type="number" id="salary_lead" value="19000" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Месячный оклад Программиста (руб.):</label><input type="number" id="salary_prog" value="7000" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Количество рабочих дней в месяце (F<sub>м</sub>):</label><input type="number" step="0.1" id="days_in_month" value="21.2" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Коэф. дополнительной зарплаты (W<sub>d</sub>):</label><input type="number" step="0.01" id="wd_coeff" value="0.4" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Коэф. отчислений на соц. нужды (W<sub>c</sub>):</label><input type="number" step="0.001" id="wc_coeff" value="0.302" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Накладные расходы организации (W<sub>н</sub>):</label><input type="number" step="0.01" id="wn_coeff" value="0.6" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Балансовая стоимость ЭВМ / ПК (руб.):</label><input type="number" id="pc_cost" value="22500" onchange="calculateAll()"></div>
+        <div class="form-group"><label>Машинное время и материалы (руб.):</label><input type="number" id="other_materials" value="10400" onchange="calculateAll()"></div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 20px;">
+        <div class="glass-card">
+            <h3>Капитальные затраты аналога (K<sub>1</sub>)</h3>
+            <div class="form-group"><label>Стоимость лицензии аналога (руб.):</label><input type="number" id="analog_license" value="37300" onchange="calculateAll()"></div>
+            <div class="form-group"><label>Затраты на установку и настройку (руб.):</label><input type="number" id="analog_setup" value="12000" onchange="calculateAll()"></div>
+            <div class="form-group"><label>Затраты на обучение пользователей (руб.):</label><input type="number" id="analog_training" value="9000" onchange="calculateAll()"></div>
+            <div class="form-group"><label>Стоимость ПК для работы аналога (руб.):</label><input type="number" id="pc_cost_a" value="22500" onchange="calculateAll()"></div>
+            <p class="tech-text">Итого К<sub>1</sub> = <span id="total_k1" class="bold-val">0.00</span> руб.</p>
+        </div>
+        <div class="glass-card">
+            <h3>Смета затрат на создание ИС (K<sub>п</sub>)</h3>
+            <table class="summary-table">
+                <tr><td>Основная зарплата разработчиков (ОЗП):</td><td id="sm_ozp">0.00</td></tr>
+                <tr><td>Дополнительная зарплата (ДЗП):</td><td id="sm_dzp">0.00</td></tr>
+                <tr><td>Отчисления на социальные нужды:</td><td id="sm_soc">0.00</td></tr>
+                <tr><td>Накладные расходы учреждения:</td><td id="sm_nakl">0.00</td></tr>
+                <tr class="total-row"><td>Итого затраты на проектирование (K<sub>п</sub>):</td><td id="sm_total_kp">0.00</td></tr>
+                <tr><td>Затраты на опытное внедрение (K<sub>внедр</sub>):</td><td id="sm_vnedr">0.00</td></tr>
+                <tr class="total-row" style="background-color: rgba(139, 92, 246, 0.2);"><td>Итого капитальные проекта (K<sub>2</sub>):</td><td id="sm_total_k2" class="bold-val">0.00</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <div id="block4" class="tab-content glass-panel">
+            <h2 class="neon-text">/// БЛОК 4: ГОДОВЫЕ ЭКСПЛУАТАЦИОННЫЕ ЗАТРАТЫ</h2>
+            <div class="grid-2 input-card glass-card">
+                <div>
+                    <h4>Временные параметры (дней/год)</h4>
+                    <div class="form-group"><label>Дни эксплуатации ПРОЕКТА:</label><input type="number" id="days_p_exp" value="40" onchange="calculateAll()"></div>
+                    <div class="form-group"><label>Дни сопровождения ПРОЕКТА:</label><input type="number" id="days_p_prog" value="20" onchange="calculateAll()"></div>
+                    <div class="form-group"><label>Дни эксплуатации АНАЛОГА:</label><input type="number" id="days_a_exp" value="60" onchange="calculateAll()"></div>
+                    <div class="form-group"><label>Дни сопровождения АНАЛОГА:</label><input type="number" id="days_a_prog" value="40" onchange="calculateAll()"></div>
+                </div>
+                <div>
+                    <h4>Базовые параметры расчета</h4>
+                    <div class="form-group"><label>Оклад оператора (руб.):</label><input type="number" id="oklad_op" value="15000" onchange="calculateAll()"></div>
+                    <div class="form-group"><label>Оклад программиста сопровождения:</label><input type="number" id="oklad_soft" value="10000" onchange="calculateAll()"></div>
+                    <div class="form-group"><label>Тариф эл.энергии (руб./кВт ч):</label><input type="number" step="0.1" id="tariff" value="2.6" onchange="calculateAll()"></div>
+                </div>
+            </div>
+
+            <h3>Сводная таблица затрат на эксплуатацию</h3>
+            <div class="table-wrapper custom-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Статья текущих расходов</th><th>Продукт-аналог (руб.)</th><th>Разрабатываемый проект (руб.)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Зарплата персонала с начислениями</td><td id="exp_zp_a">0.00</td><td id="exp_zp_p">0.00</td></tr>
+                        <tr><td>Амортизация ЭВМ</td><td id="exp_am_a">0.00</td><td id="exp_am_p">0.00</td></tr>
+                        <tr><td>Силовая электроэнергия</td><td id="exp_el_a">0.00</td><td id="exp_el_p">0.00</td></tr>
+                        <tr><td>Ремонт и обслуживание</td><td id="exp_rem_a">0.00</td><td id="exp_rem_p">0.00</td></tr>
+                        <tr><td>Материалы и накладные расходы</td><td id="exp_other_a">0.00</td><td id="exp_other_p">0.00</td></tr>
+                        <tr class="total-row"><td>ИТОГО эксплуатационные затраты:</td><td id="exp_total_a">0.00</td><td id="exp_total_p">0.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="block5" class="tab-content glass-panel">
+            <h2 class="neon-text">/// БЛОК 5: РЕЗУЛЬТАТЫ ЭКОНОМИЧЕСКОГО ОБОСНОВАНИЯ ПРОЕКТА</h2>
+
+            <div class="grid-2 input-card glass-card" style="margin-bottom: 20px;">
+                <div class="form-group">
+                    <label>Нормативный коэффициент эффективности (E<sub>н</sub>):</label>
+                    <input type="number" step="0.01" id="en_coeff" value="0.33" onchange="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>Объем годовой работы (N):</label>
+                    <input type="number" id="volume_n" value="1" onchange="calculateAll()">
+                </div>
+            </div>
+
+            <table class="summary-table final-table">
+                <thead>
+                    <tr>
+                        <th>Характеристика проекта (Технико-экономический показатель)</th>
+                        <th>Значение согласно методической модели</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Затраты на разработку и внедрение проекта (K<sub>2</sub>), руб.</td><td id="res_k2" class="bold-val">0.00</td></tr>
+                    <tr><td>Общие эксплуатационные затраты (C<sub>2</sub>), руб.</td><td id="res_c2" class="bold-val">0.00</td></tr>
+                    <tr class="highlight-row"><td>Экономический эффект (Э), руб.</td><td id="res_effect" class="bold-val">0.00</td></tr>
+                    <tr><td>Коэффициент экономической эффективности (E<sub>ф</sub>)</td><td id="res_ef" class="bold-val">0.00</td></tr>
+                    <tr><td>Срок окупаемости (T<sub>ок</sub>), лет</td><td id="res_tok" class="bold-val">0.00</td></tr>
+                </tbody>
+            </table>
+
+            <div id="verdictBox" class="verdict success"></div>
+        </div>
+
+        <div id="block_formulas" class="tab-content glass-panel">
+            <h2 class="neon-text">/// БЛОК 6: МАТЕМАТИЧЕСКОЕ ОПИСАНИЕ МОДЕЛЕЙ И ФОРМУЛ ТЭО</h2>
+            <p class="section-desc">Математические зависимости расчетного ядра, перенесенные в алгоритмы программного комплекса.</p>
+
+            <div class="formula-card">
+                <h3>1. Оценка конкурентоспособности</h3>
+                <p>Расчет обобщенного индекса эксплуатационно-технического уровня (ЭТУ):</p>
+                <div class="math-block">J<sub>эту</sub> = &sum;<sub>j=1</sub><sup>n</sup> B<sub>j</sub> &times; X<sub>j</sub></div>
+                <p>Коэффициент технического совершенства:</p>
+                <div class="math-block">A<sub>k</sub> = J<sub>эту1</sub> / J<sub>эту2</sub></div>
+            </div>
+
+            <div class="formula-card">
+                <h3>2. Расчет основной заработной платы разработчиков</h3>
+                <div class="math-block">ЗП<sub>осн</sub> = &sum;<sub>i=1</sub><sup>m</sup> (ЗП<sub>мес_i</sub> / 21) &times; t<sub>i</sub></div>
+            </div>
+
+            <div class="formula-card">
+                <h3>3. Затраты на проектирование и капитальные вложения</h3>
+                <div class="math-block">K<sub>п</sub> = ЗП<sub>осн</sub> &times; [ (1 + W<sub>d</sub>) &times; (1 + W<sub>c</sub>) + W<sub>н</sub> ] + З<sub>маш</sub> + З<sub>мат</sub></div>
+                <div class="math-block">K<sub>2</sub> = K<sub>п</sub> + K<sub>внедр</sub></div>
+            </div>
+
+            <div class="formula-card">
+                <h3>4. Годовые эксплуатационные затраты</h3>
+                <div class="math-block">C = C<sub>зп</sub> + C<sub>а</sub> + З<sub>эл</sub> + З<sub>рем</sub> + З<sub>мат</sub></div>
+            </div>
+
+            <div class="formula-card">
+                <h3>5. Показатели экономической эффективности (Таблица 1.10)</h3>
+                <div class="math-block">З = C + E<sub>н</sub> &times; K</div>
+                <div class="math-block">Э = (З<sub>1</sub> &times; A<sub>k</sub> - З<sub>2</sub>) &times; N</div>
+                <div class="math-block">T<sub>ок</sub> = K<sub>2</sub> / Э &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; E<sub>ф</sub> = 1 / T<sub>ок</sub></div>
+            </div>
+        </div>
+
+        <div id="block6" class="tab-content glass-panel">
+            <h2 class="neon-text">/// БЛОК 7: ИНФОРМАЦИЯ О РАЗРАБОТЧИКЕ</h2>
+            <div class="author-card glass-card">
+                <h3>Чернов Виталий Александрович</h3>
+                <p>Студент группы <strong>443-1</strong></p>
+                <p>Университет: <strong>ТУСУР</strong>, Факультет Систем Управления (ФСУ)</p>
+                <p>Специальность: 09.03.03 Прикладная информатика в экономике</p>
+                <hr class="neon-divider">
+                <p style="font-size: 12px; color: #a78bfa;">&copy; 2026 Чернов В. А. Все права защищены.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Расчет ТЭО автоматизирован строго по методическим указаниям ТУСУР. <span class="neon-pulse">// SYSTEM ONLINE</span></p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
